@@ -1,0 +1,15 @@
+type Mutation {
+	createMachineToken(slug: ID!, scopes: [String!]): Tokens!
+	"Returns the Authentik login to send the browser to"
+	startUserLogin(slug: ID!, scopes: [String!]): String!
+	"Collects a user token after the login; works once"
+	claimTokens(code: String!): Tokens!
+}
+
+"Freshly issued. Shown once, never stored."
+type Tokens {
+	accessToken: String!
+	idToken: String
+	expiresIn: Int
+	scope: String
+}

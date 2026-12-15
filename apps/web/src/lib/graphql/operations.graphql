@@ -1,0 +1,66 @@
+query Applications {
+	applications {
+		slug
+		name
+	}
+}
+
+query Application($slug: ID!) {
+	application(slug: $slug) {
+		slug
+		name
+		scopes
+		history {
+			username
+			type
+			scopes
+			createdAt
+		}
+	}
+}
+
+fragment TokenFields on Tokens {
+	accessToken
+	idToken
+	expiresIn
+	scope
+}
+
+mutation CreateMachineToken($slug: ID!, $scopes: [String!]) {
+	createMachineToken(slug: $slug, scopes: $scopes) {
+		...TokenFields
+	}
+}
+
+mutation StartUserLogin($slug: ID!, $scopes: [String!]) {
+	startUserLogin(slug: $slug, scopes: $scopes)
+}
+
+mutation ClaimTokens($code: String!) {
+	claimTokens(code: $code) {
+		...TokenFields
+	}
+}
+
+fragment CheckFields on TokenCheck {
+	result
+	detail
+}
+
+mutation InspectToken($token: String!) {
+	inspectToken(token: $token) {
+		header
+		claims
+		checks {
+			signature {
+				...CheckFields
+			}
+			expiry {
+				...CheckFields
+			}
+			issuer {
+				...CheckFields
+			}
+		}
+	}
+}

@@ -1,7 +1,6 @@
 {
-	"name": "web-monorepo-template",
+	"name": "tokensmith-web",
 	"private": true,
-	"license": "MIT",
 	"type": "module",
 	"scripts": {
 		"dev": "pnpm -r --parallel --if-present run dev",

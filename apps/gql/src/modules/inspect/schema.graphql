@@ -1,0 +1,29 @@
+scalar JSON
+
+extend type Mutation {
+	"A mutation so the token travels in the body and is never cached"
+	inspectToken(token: String!): Inspection!
+}
+
+type Inspection {
+	header: JSON!
+	claims: JSON!
+	checks: TokenChecks!
+}
+
+type TokenChecks {
+	signature: TokenCheck!
+	expiry: TokenCheck!
+	issuer: TokenCheck!
+}
+
+enum CheckStatus {
+	PASS
+	FAIL
+	SKIPPED
+}
+
+type TokenCheck {
+	result: CheckStatus!
+	detail: String!
+}

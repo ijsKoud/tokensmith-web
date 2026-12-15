@@ -1,0 +1,26 @@
+type Query {
+	"The applications you may get tokens for"
+	applications: [Application!]!
+	application(slug: ID!): Application!
+}
+
+type Application {
+	slug: ID!
+	name: String!
+	"Offered by the application; empty when Authentik does not answer"
+	scopes: [String!]!
+	"Newest first"
+	history: [HistoryEntry!]!
+}
+
+enum TokenType {
+	M2M
+	USER
+}
+
+type HistoryEntry {
+	username: String!
+	type: TokenType!
+	scopes: String!
+	createdAt: String!
+}
